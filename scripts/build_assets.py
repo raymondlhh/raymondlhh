@@ -11,7 +11,40 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
-MASCOT = ROOT / "art" / "mascot.webp"  # cropped from the portfolio mascot, 488x721
+ART = ROOT / "art"  # mascot layers from the portfolio (MyPortfolio/public/assets/images/profiles)
+# Mascot layers were cropped from the 896x1200 originals to this box, then scaled to 488px wide.
+MASCOT_CROP = (151, 53, 724, 900)
+# Pupil boxes and max look offsets in the original 896x1200 space (same numbers as the portfolio's CSS/JS).
+PUPIL_L = (273, 421, 74, 88, 12.0)
+PUPIL_R = (415, 372, 96, 96, 14.7)
+PEEK_LOOP = 12  # seconds for one hide -> peek -> look around -> hide cycle
+
+
+def b64(name):
+    return base64.b64encode((ART / name).read_bytes()).decode()
+
+
+def mascot_css():
+    """Keyframes: mascot rises from below the card, looks around, then sinks again."""
+    peek = ("0%,7%{transform:translateY(900px)} 14%{transform:translateY(-28px)} 17%,78%{transform:translateY(0)}"
+            " 84%{transform:translateY(-18px)} 92%,100%{transform:translateY(900px)}")
+    halo = "0%,8%{opacity:0} 16%,80%{opacity:1} 90%,100%{opacity:0}"
+    # where the eyes look (unit vector * factor); timing is % of the whole loop
+    path = [(0, 0, 0), (18, 0, 0), (24, -1, 0), (33, -1, 0), (39, 1, -.55), (48, 1, -.55),
+            (54, -.75, -.7), (61, -.75, -.7), (67, .3, 1), (73, .3, 1), (78, 0, 0), (100, 0, 0)]
+
+    def eye(m):
+        return " ".join(f"{t}%{{transform:translate({x * m:.1f}px,{y * m:.1f}px)}}" for t, x, y in path)
+    return f"""<style>
+  .peek{{animation:peek {PEEK_LOOP}s cubic-bezier(.45,0,.3,1) infinite}}
+  .halo{{animation:halo {PEEK_LOOP}s ease-in-out infinite}}
+  .eyeL{{animation:eyeL {PEEK_LOOP}s ease-in-out infinite}}
+  .eyeR{{animation:eyeR {PEEK_LOOP}s ease-in-out infinite}}
+  @keyframes peek{{{peek}}}
+  @keyframes halo{{{halo}}}
+  @keyframes eyeL{{{eye(PUPIL_L[4])}}}
+  @keyframes eyeR{{{eye(PUPIL_R[4])}}}
+</style>"""
 OUT.mkdir(exist_ok=True)
 
 BG = "#121316"
@@ -79,16 +112,30 @@ def banner():
         fill="#fff">{lbl}</text>
 </g>""" for x, y, lbl, d in chips)
 
-    mascot = base64.b64encode(MASCOT.read_bytes()).decode()
+    cx0, cy0, cx1, cy1 = MASCOT_CROP
+    cw, ch = cx1 - cx0, cy1 - cy0
     mh = 360
-    mw = round(488 * mh / 721)
+    k = mh / ch                      # original-pixel -> banner scale
+    mw = cw * k
     mx, my = 600 - mw / 2, H - mh
+    pupils = "".join(
+        f'<g class="{cls}"><use href="#pupil" transform="translate({x} {y}) scale({w / 100} {h / 100})"/></g>'
+        for cls, (x, y, w, h, _) in (("eyeL", PUPIL_L), ("eyeR", PUPIL_R)))
+    mascot_svg = f"""<g transform="translate({mx:.2f} {my:.2f}) scale({k:.5f}) translate({-cx0} {-cy0})">
+    <g class="peek">
+      <image x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" href="data:image/webp;base64,{b64('mascot_base.webp')}"/>
+      {pupils}
+      <image x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" href="data:image/webp;base64,{b64('mascot_glasses.webp')}"/>
+    </g>
+  </g>"""
 
     svg = f"""
 <svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img"
      aria-label="Hey, I'm Ling Heng Hua, aka RAYMOND. Software Engineer and Game Developer.">
 {ANIM}
+{mascot_css()}
 <defs>
+  <image id="pupil" width="100" height="100" href="data:image/webp;base64,{b64('mascot_pupil.webp')}"/>
   <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#7B00D4"/><stop offset=".5" stop-color="{PURPLE}"/>
     <stop offset="1" stop-color="#6800B8"/>
@@ -117,8 +164,8 @@ def banner():
 
   <path d="M0 330 C 140 300, 250 352, 390 328 S 640 286, 790 322 S 1050 350, 1200 304 V {H} H 0 Z" fill="{BG}"/>
 
-  <ellipse cx="600" cy="{H - 40}" rx="{mw * .75}" ry="60" fill="url(#halo)"/>
-  <image x="{mx}" y="{my}" width="{mw}" height="{mh}" href="data:image/webp;base64,{mascot}"/>
+  <ellipse class="halo" cx="600" cy="{H - 40}" rx="{mw * .75:.1f}" ry="60" fill="url(#halo)"/>
+  {mascot_svg}
 
   {pill(56, 360, "Game Developer &amp; Interactive Technologist", MINT, size=14)}
   <text x="1144" y="372" text-anchor="end" font-family="{HEAD}" font-size="24" font-weight="800" fill="#fff">Software Engineer</text>
