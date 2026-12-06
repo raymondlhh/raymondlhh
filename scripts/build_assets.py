@@ -6,9 +6,12 @@ Style mirrors https://raymondlhh-portfolio.web.app:
 
 Run:  python scripts/build_assets.py   (writes into ./assets)
 """
+import base64
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "assets"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "assets"
+MASCOT = ROOT / "art" / "mascot.webp"  # cropped from the portfolio mascot, 488x721
 OUT.mkdir(exist_ok=True)
 
 BG = "#121316"
@@ -45,7 +48,9 @@ def write(name, svg):
 
 
 def pill(x, y, label, color, fill_op=0.14, size=14, dot=True, anchor="start", h=34):
-    w = text_w(label, size, 0.64) + (46 if dot else 30)
+    plain = label.replace("&amp;", "&")
+    tw = text_w(plain, size, 0.58)
+    w = tw + (46 if dot else 28)
     if anchor == "end":
         x -= w
     dot_svg = (f'<circle class="pulse" cx="{x + 18}" cy="{y + h / 2}" r="4.5" fill="{color}"/>'
@@ -56,7 +61,7 @@ def pill(x, y, label, color, fill_op=0.14, size=14, dot=True, anchor="start", h=
         stroke="{color}" stroke-opacity=".55"/>
   {dot_svg}
   <text x="{tx}" y="{y + h / 2 + size * 0.36}" font-family="{BODY}" font-size="{size}" font-weight="700"
-        fill="{color}">{label}</text>
+        fill="{color}" textLength="{tw}" lengthAdjust="spacingAndGlyphs">{label}</text>
 </g>"""
 
 
@@ -64,8 +69,8 @@ def pill(x, y, label, color, fill_op=0.14, size=14, dot=True, anchor="start", h=
 def banner():
     W, H = 1200, 420
     chips = [  # x, y, label, delay
-        (330, 70, "C#", 0), (470, 130, "C++", 1.2), (760, 70, "JS", .6), (900, 120, "Py", 2),
-        (1040, 175, "XR", 1.5), (230, 165, "3D", 2.6), (1110, 70, "AR", .3), (640, 150, "VR", 3.1),
+        (330, 62, "C#", 0), (430, 128, "C++", 1.2), (250, 158, "3D", 2.6), (790, 64, "JS", .6),
+        (900, 132, "Py", 2), (770, 196, "VR", 3.1), (1030, 175, "XR", 1.5), (1110, 112, "AR", .3),
     ]
     chip_svg = "\n".join(
         f"""<g class="float" style="animation-delay:-{d}s">
@@ -73,6 +78,11 @@ def banner():
   <text x="{x}" y="{y + 5}" text-anchor="middle" font-family="{BODY}" font-size="14" font-weight="800"
         fill="#fff">{lbl}</text>
 </g>""" for x, y, lbl, d in chips)
+
+    mascot = base64.b64encode(MASCOT.read_bytes()).decode()
+    mh = 360
+    mw = round(488 * mh / 721)
+    mx, my = 600 - mw / 2, H - mh
 
     svg = f"""
 <svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img"
@@ -86,6 +96,9 @@ def banner():
   <radialGradient id="glow" cx=".78" cy=".1" r=".6">
     <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
   </radialGradient>
+  <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#2a003f" stop-opacity=".55"/><stop offset="1" stop-color="#2a003f" stop-opacity="0"/>
+  </radialGradient>
   {GRID.format(op=.07)}
   <clipPath id="card"><rect width="{W}" height="{H}" rx="28"/></clipPath>
 </defs>
@@ -94,15 +107,18 @@ def banner():
   <rect width="{W}" height="{H}" fill="url(#grid)"/>
   <rect width="{W}" height="{H}" fill="url(#glow)"/>
 
-  {chip_svg}
-
   <text x="56" y="76" font-family="{HEAD}" font-size="32" font-weight="800" fill="#fff">Hey,</text>
   <text x="56" y="108" font-family="{BODY}" font-size="19" font-weight="500" fill="#fff" fill-opacity=".92">I'm Ling Heng Hua, aka</text>
 
   <text x="600" y="318" text-anchor="middle" textLength="1110" lengthAdjust="spacingAndGlyphs"
-        font-family="{HEAD}" font-size="232" font-weight="900" fill="#fff" letter-spacing="-4">RAYMOND</text>
+        font-family="{HEAD}" font-size="232" font-weight="900" fill="#fff" letter-spacing="-4" fill-opacity=".96">RAYMOND</text>
+
+  {chip_svg}
 
   <path d="M0 330 C 140 300, 250 352, 390 328 S 640 286, 790 322 S 1050 350, 1200 304 V {H} H 0 Z" fill="{BG}"/>
+
+  <ellipse cx="600" cy="{H - 40}" rx="{mw * .75}" ry="60" fill="url(#halo)"/>
+  <image x="{mx}" y="{my}" width="{mw}" height="{mh}" href="data:image/webp;base64,{mascot}"/>
 
   {pill(56, 360, "Game Developer &amp; Interactive Technologist", MINT, size=14)}
   <text x="1144" y="372" text-anchor="end" font-family="{HEAD}" font-size="24" font-weight="800" fill="#fff">Software Engineer</text>

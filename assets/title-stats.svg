@@ -19,10 +19,10 @@
   <tspan fill="#fff">GITHUB</tspan><tspan dx="16" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2">ACTIVITY</tspan>
 </text>
 <g>
-  <rect x="1069.2" y="39" width="90.80000000000001" height="34" rx="17.0" fill="#4EE2B5" fill-opacity="0.14"
+  <rect x="1073.4" y="39" width="86.6" height="34" rx="17.0" fill="#4EE2B5" fill-opacity="0.14"
         stroke="#4EE2B5" stroke-opacity=".55"/>
-  <circle class="pulse" cx="1087.2" cy="56.0" r="4.5" fill="#4EE2B5"/>
-  <text x="1101.2" y="61.04" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700"
-        fill="#4EE2B5">Stats</text>
+  <circle class="pulse" cx="1091.4" cy="56.0" r="4.5" fill="#4EE2B5"/>
+  <text x="1105.4" y="61.04" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700"
+        fill="#4EE2B5" textLength="40.599999999999994" lengthAdjust="spacingAndGlyphs">Stats</text>
 </g>
 </svg>

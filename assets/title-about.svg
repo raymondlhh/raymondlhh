@@ -19,10 +19,10 @@
   <tspan fill="#fff">ABOUT</tspan><tspan dx="16" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2">ME</tspan>
 </text>
 <g>
-  <rect x="1051.28" y="39" width="108.72" height="34" rx="17.0" fill="#C77DFF" fill-opacity="0.14"
+  <rect x="1057.16" y="39" width="102.84" height="34" rx="17.0" fill="#C77DFF" fill-opacity="0.14"
         stroke="#C77DFF" stroke-opacity=".55"/>
-  <circle class="pulse" cx="1069.28" cy="56.0" r="4.5" fill="#C77DFF"/>
-  <text x="1083.28" y="61.04" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700"
-        fill="#C77DFF">Profile</text>
+  <circle class="pulse" cx="1075.16" cy="56.0" r="4.5" fill="#C77DFF"/>
+  <text x="1089.16" y="61.04" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700"
+        fill="#C77DFF" textLength="56.839999999999996" lengthAdjust="spacingAndGlyphs">Profile</text>
 </g>
 </svg>
