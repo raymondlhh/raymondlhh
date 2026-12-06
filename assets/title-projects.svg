@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="112" viewBox="0 0 1200 112" role="img"
+     aria-label="FEATURED PROJECTS">
+<style>
+  .float{animation:float 6s ease-in-out infinite}
+  .pulse{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
+</style>
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+  <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+</pattern>
+  <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#9300EA" stop-opacity=".22"/>
+    <stop offset=".45" stop-color="#9300EA" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x=".5" y=".5" width="1199" height="111" rx="22" fill="#121316" stroke="#262933"/>
+<rect x=".5" y=".5" width="1199" height="111" rx="22" fill="url(#grid)"/>
+<rect x=".5" y=".5" width="1199" height="111" rx="22" fill="url(#fade)"/>
+<text x="40" y="76" font-family="'Poppins','Segoe UI Black','Arial Black','Segoe UI',sans-serif" font-size="54" font-weight="900" letter-spacing="-1">
+  <tspan fill="#fff">FEATURED</tspan><tspan dx="16" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2">PROJECTS</tspan>
+</text>
+<g>
+  <rect x="1033.36" y="39" width="126.64" height="34" rx="17.0" fill="#C77DFF" fill-opacity="0.14"
+        stroke="#C77DFF" stroke-opacity=".55"/>
+  <circle class="pulse" cx="1051.36" cy="56.0" r="4.5" fill="#C77DFF"/>
+  <text x="1065.36" y="61.04" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700"
+        fill="#C77DFF">Portfolio</text>
+</g>
+</svg>

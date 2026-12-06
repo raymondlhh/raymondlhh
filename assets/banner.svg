@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img"
+     aria-label="Hey, I'm Ling Heng Hua, aka RAYMOND. Software Engineer and Game Developer.">
+<style>
+  .float{animation:float 6s ease-in-out infinite}
+  .pulse{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
+</style>
+<defs>
+  <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7B00D4"/><stop offset=".5" stop-color="#9300EA"/>
+    <stop offset="1" stop-color="#6800B8"/>
+  </linearGradient>
+  <radialGradient id="glow" cx=".78" cy=".1" r=".6">
+    <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+  <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+</pattern>
+  <clipPath id="card"><rect width="1200" height="420" rx="28"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+  <rect width="1200" height="420" fill="url(#hero)"/>
+  <rect width="1200" height="420" fill="url(#grid)"/>
+  <rect width="1200" height="420" fill="url(#glow)"/>
+
+  <g class="float" style="animation-delay:-0s">
+  <circle cx="330" cy="70" r="25" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".32"/>
+  <text x="330" y="75" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800"
+        fill="#fff">C#</text>
+</g>
+<g class="float" style="animation-delay:-1.2s">
+  <circle cx="470" cy="130" r="25" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".32"/>
+  <text x="470" y="135" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800"
+        fill="#fff">C++</text>
+</g>
+<g class="float" style="animation-delay:-0.6s">
+  <circle cx="760" cy="70" r="25" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".32"/>
+  <text x="760" y="75" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800"
+        fill="#fff">JS</text>
+</g>
+<g class="float" style="animation-delay:-2s">
+  <circle cx="900" cy="120" r="25" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".32"/>
+  <text x="900" y="125" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800"
+        fill="#fff">Py</text>
+</g>
+<g class="float" style="animation-delay:-1.5s">
+  <circle cx="1040" cy="175" r="25" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".32"/>
+  <text x="1040" y="180" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800"
+        fill="#fff">XR</text>
+</g>
+<g class="float" style="animation-delay:-2.6s">
+  <circle cx="230" cy="165" r="25" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".32"/>
+  <text x="230" y="170" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800"
+        fill="#fff">3D</text>
+</g>
+<g class="float" style="animation-delay:-0.3s">
+  <circle cx="1110" cy="70" r="25" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".32"/>
+  <text x="1110" y="75" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800"
+        fill="#fff">AR</text>
+</g>
+<g class="float" style="animation-delay:-3.1s">
+  <circle cx="640" cy="150" r="25" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".32"/>
+  <text x="640" y="155" text-anchor="middle" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800"
+        fill="#fff">VR</text>
+</g>
+
+  <text x="56" y="76" font-family="'Poppins','Segoe UI Black','Arial Black','Segoe UI',sans-serif" font-size="32" font-weight="800" fill="#fff">Hey,</text>
+  <text x="56" y="108" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="500" fill="#fff" fill-opacity=".92">I'm Ling Heng Hua, aka</text>
+
+  <text x="600" y="318" text-anchor="middle" textLength="1110" lengthAdjust="spacingAndGlyphs"
+        font-family="'Poppins','Segoe UI Black','Arial Black','Segoe UI',sans-serif" font-size="232" font-weight="900" fill="#fff" letter-spacing="-4">RAYMOND</text>
+
+  <path d="M0 330 C 140 300, 250 352, 390 328 S 640 286, 790 322 S 1050 350, 1200 304 V 420 H 0 Z" fill="#121316"/>
+
+  <g>
+  <rect x="56" y="360" width="449.2" height="34" rx="17.0" fill="#4EE2B5" fill-opacity="0.14"
+        stroke="#4EE2B5" stroke-opacity=".55"/>
+  <circle class="pulse" cx="74" cy="377.0" r="4.5" fill="#4EE2B5"/>
+  <text x="88" y="382.04" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700"
+        fill="#4EE2B5">Game Developer &amp; Interactive Technologist</text>
+</g>
+  <text x="1144" y="372" text-anchor="end" font-family="'Poppins','Segoe UI Black','Arial Black','Segoe UI',sans-serif" font-size="24" font-weight="800" fill="#fff">Software Engineer</text>
+  <text x="1144" y="398" text-anchor="end" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#4EE2B5">Troffee Education  ·  XMUM</text>
+
+  <g>
+  <rect x="939.92" y="40" width="204.08" height="30" rx="15.0" fill="#4EE2B5" fill-opacity="0.14"
+        stroke="#4EE2B5" stroke-opacity=".55"/>
+  <circle class="pulse" cx="957.92" cy="55.0" r="4.5" fill="#4EE2B5"/>
+  <text x="971.92" y="59.68" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700"
+        fill="#4EE2B5">Game-Based Learning</text>
+</g>
+</g>
+<rect x=".5" y=".5" width="1199" height="419" rx="28" fill="none" stroke="#fff" stroke-opacity=".12"/>
+</svg>

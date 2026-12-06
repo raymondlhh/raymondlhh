@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="230" viewBox="0 0 600 230" role="img"
+     aria-label="AR-Kana-Craft-2">
+<style>
+  .float{animation:float 6s ease-in-out infinite}
+  .pulse{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.7)}}
+</style>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#4EE2B5" stop-opacity=".26"/><stop offset=".6" stop-color="#1A1C22" stop-opacity="0"/>
+</linearGradient></defs>
+<rect x=".5" y=".5" width="599" height="229" rx="22" fill="#1A1C22" stroke="#262933"/>
+<rect x=".5" y=".5" width="599" height="229" rx="22" fill="url(#g)"/>
+<g>
+  <rect x="34" y="26" width="176.56" height="28" rx="14.0" fill="#4EE2B5" fill-opacity="0.14"
+        stroke="#4EE2B5" stroke-opacity=".55"/>
+  <circle class="pulse" cx="52" cy="40.0" r="4.5" fill="#4EE2B5"/>
+  <text x="66" y="44.32" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700"
+        fill="#4EE2B5">Augmented Reality</text>
+</g>
+<text x="34" y="96" font-family="'Poppins','Segoe UI Black','Arial Black','Segoe UI',sans-serif" font-size="22" font-weight="800" fill="#fff"><tspan x="34" dy="0">AR-Kana-Craft-2</tspan></text>
+<text x="34" y="132" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="500" fill="#9A9EA9"><tspan x="34" dy="0">Unity AR project — source on GitHub.</tspan></text>
+<text x="34" y="206" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#4EE2B5">C#  ·  ★ 1</text>
+<text x="566" y="206" text-anchor="end" font-family="'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#fff" fill-opacity=".7">View  →</text>
+</svg>
